@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-gold-light: #9A7B2C;
+  --color-gold-light-hover: #7D6321;
+  --color-gold-dark: #C9A84C;
+  --color-gold-dark-hover: #DEC06B;
+  --color-paper: #FAF9F6;
+  --color-obsidian: #0B0B0B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for dark mode readability */
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Editorial drop cap for opening paragraph of articles */
+.editorial-drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  float: left;
+  font-size: 3.75rem;
+  line-height: 0.85;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: #9A7B2C;
+}
+
+.dark .editorial-drop-cap::first-letter {
+  color: #C9A84C;
+}
+
+/* Refined link underline transition */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #9A7B2C;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .nav-link-underline::after {
+  background-color: #C9A84C;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Subtle entrance transition using compositor properties only */
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-reveal {
+  animation: editorialReveal 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom hairline scrollbar for refined feel */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

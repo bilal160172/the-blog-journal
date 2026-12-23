@@ -1,0 +1,6 @@
+{
+  "name": "The Blog Journal",
+  "description": "A luxury editorial digital publication covering technology, business, artificial intelligence, digital marketing, lifestyle, education, travel, fashion, and wellness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Blog Journal – Luxury Editorial &amp; Modern Essays</title>
+    <meta
+      name="description"
+      content="Explore long-form essays on technology, business, AI, digital marketing, lifestyle, education, travel, fashion, and wellness at The Blog Journal."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Blog Journal" />
+    <meta property="og:title" content="The Blog Journal – Luxury Editorial &amp; Modern Essays" />
+    <meta
+      property="og:description"
+      content="Explore long-form essays on technology, business, AI, digital marketing, lifestyle, education, travel, fashion, and wellness at The Blog Journal."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Blog Journal – Luxury Editorial &amp; Modern Essays" />
+    <meta
+      name="twitter:description"
+      content="Explore long-form essays on technology, business, AI, digital marketing, lifestyle, education, travel, fashion, and wellness at The Blog Journal."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tbj_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script id="tbj-ld-json-root" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "The Blog Journal",
+        "description": "A luxury editorial digital publication covering technology, business, artificial intelligence, digital marketing, lifestyle, education, travel, fashion, and wellness.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "/articles?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#FAF9F6] text-[#0E0E0E] dark:bg-[#0B0B0B] dark:text-[#F5F2EC] antialiased selection:bg-[#9A7B2C]/20 selection:text-[#0E0E0E] dark:selection:bg-[#C9A84C]/30 dark:selection:text-[#F5F2EC]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
